@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 import tensorflow as tf
 from PIL import Image, ImageOps
+from gradcam import gradcam_overlay
 
 # ---- Paths and constants ---------------------------------------------------
 APP_DIR = Path(__file__).resolve().parent
@@ -141,6 +142,11 @@ with tab_id:
             for i in order[:3]:
                 st.write(f"{bins[classes[int(i)]]['label']} - {probs[int(i)]:.0%}")
                 st.progress(float(probs[int(i)]))
+
+        if st.toggle("Show where the model looked (Grad-CAM)"):
+            st.image(gradcam_overlay(model, img, top), width=320,
+                     caption="Warmer areas influenced the prediction most")
+            st.caption("An explanation aid, not proof: heatmaps can mislead.")
 
 # ---- Tab 2: disposal guide (reads bin_map.json) ----------------------------
 with tab_guide:
