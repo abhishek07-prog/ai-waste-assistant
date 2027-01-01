@@ -1,5 +1,5 @@
 tensorflow==2.21.0
 keras==3.13.2
 streamlit==1.66.1
-pillow
-numpy
+numpy==2.3.5
+pillow==13.0.0
